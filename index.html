@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Amelia's Eatery POS</title>
+
+  <meta name="theme-color" content="#0d6efd">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="logo">
+    🍽 Amelia's Eatery POS
+  </div>
+
+  <div class="top-buttons">
+
+    <button id="adminBtn">
+      Admin
+    </button>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+<section class="menu-section">
+
+<h2>Menu</h2>
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Search menu...">
+
+<div id="categories"></div>
+
+<div id="menuList"></div>
+
+</section>
+
+
+
+<section class="cart-section">
+
+<h2>Order</h2>
+
+<div id="cartItems">
+
+No items yet.
+
+</div>
+
+<div class="summary">
+
+<p>Total :
+<span id="total">
+₱0.00
+</span>
+</p>
+
+<input
+type="number"
+id="cash"
+placeholder="Cash">
+
+<p>
+
+Change :
+<span id="change">
+
+₱0.00
+
+</span>
+
+</p>
+
+<button id="checkoutBtn">
+
+Checkout
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<div id="adminModal" class="modal hidden">
+
+<div class="modal-box">
+
+<h2>Admin Login</h2>
+
+<input
+type="password"
+id="adminPin"
+placeholder="Enter PIN">
+
+<button id="loginBtn">
+
+Login
+
+</button>
+
+<button id="closeAdmin">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div id="adminPanel" class="modal hidden">
+
+    <div class="modal-box">
+
+        <h2>Admin Panel</h2>
+
+        <button id="addMenuBtn">➕ Add Menu</button>
+<div id="addMenuForm" class="hidden">
+
+    <br>
+
+    <input
+    type="text"
+    id="newMenuName"
+    placeholder="Menu Name">
+
+    <br><br>
+
+    <input
+    type="number"
+    id="newMenuPrice"
+    placeholder="Price">
+
+    <br><br>
+
+    <select id="newMenuCategory">
+
+        <option>Ulam</option>
+        <option>Rice</option>
+        <option>Drinks</option>
+        <option>Extra</option>
+
+    </select>
+
+    <br><br>
+
+    <button id="saveMenuBtn">
+
+        Save Menu
+
+    </button>
+
+</div>
+
+        <hr><br>
+
+        <div id="adminMenuList"></div>
+
+        <br>
+
+        <button id="closePanelBtn">
+
+            Close Panel
+
+        </button>
+
+    </div>
+
+</div>
+<!-- RECEIPT MODAL -->
+
+<div id="receiptModal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <h2>Receipt Preview</h2>
+
+        <div id="receiptContent"></div>
+
+        <br>
+
+        <button id="printReceiptBtn">
+            🖨 Print Receipt
+        </button>
+
+        <button id="closeReceiptBtn">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js")
+            .then(() => console.log("Service Worker Registered"))
+            .catch(err => console.log(err));
+    });
+}
+</script>
+
+</body>
+</html>
